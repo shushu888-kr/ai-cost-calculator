@@ -34,7 +34,9 @@
 {"@type":"Question","name":"Why can my real bill differ from this estimate?","acceptedAnswer":{"@type":"Answer","text":"Real bills depend on tokenizer differences between models, conversation history resent with each request, tool calls, reasoning tokens, batch discounts, caching, long-context surcharges and price changes. Treat this as a planning estimate."}},
 {"@type":"Question","name":"Are the default prices up to date?","acceptedAnswer":{"@type":"Answer","text":"Defaults are list prices per 1M tokens at the time of writing and providers change them often. Every rate in the table is editable, so check the provider's pricing page and adjust."}},
 {"@type":"Question","name":"How can I reduce my AI API costs?","acceptedAnswer":{"@type":"Answer","text":"Use a smaller model for simple tasks, shorten prompts, cap output length, enable prompt caching, use batch APIs for non-urgent work, and route easy requests to cheaper models."}},
-{"@type":"Question","name":"How do I estimate tokens for a chat app that resends history?","acceptedAnswer":{"@type":"Answer","text":"Each turn resends the conversation so far, so input tokens grow with every turn and the total for one long conversation grows faster than its length. Measure the usage of a real conversation instead of multiplying a single request by the number of messages."}}
+{"@type":"Question","name":"How do I estimate tokens for a chat app that resends history?","acceptedAnswer":{"@type":"Answer","text":"Each turn resends the conversation so far, so input tokens grow with every turn and the total for one long conversation grows faster than its length. Measure the usage of a real conversation instead of multiplying a single request by the number of messages."}},
+{"@type":"Question","name":"Is a $20 chat subscription cheaper than paying for API tokens?","acceptedAnswer":{"@type":"Answer","text":"At low volume, usually yes. Divide the monthly subscription price by your measured cost per request to see how many API requests the subscription is worth. Subscriptions are capped by usage limits rather than billed over, include the app and tools, and suit one person; for a product other people use, the API is the only option."}},
+{"@type":"Question","name":"Do I need a separate API key if I already pay for ChatGPT Plus or Claude Pro?","acceptedAnswer":{"@type":"Answer","text":"Yes. A chat subscription and API access are separate products with separate billing, and the subscription does not normally include API credit. The API key is billed per token for calls from your own code, on top of any subscription."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -124,6 +126,14 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--mute);font-weight:400;margin-left:auto}
 details[open] summary::after{content:"–"}
 details p{margin:9px 0 0;color:var(--mute);max-width:70ch}
+.guide h3{font-size:14px;font-weight:600;margin:22px 0 7px;letter-spacing:-.01em}
+.guide h2+h3{margin-top:14px}
+.guide ul{margin:0 0 12px;padding-left:20px;color:var(--mute);max-width:72ch}
+.guide li{margin:5px 0}
+.guide li strong{color:var(--text);font-weight:600}
+.guide .eg{background:var(--sum-bg);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin:0 0 14px;max-width:72ch}
+.guide .eg p{margin:0;font-size:13.5px}
+.guide .eg b{color:var(--text);font-variant-numeric:tabular-nums}
 footer{margin-top:30px;color:var(--mute);font-size:12.5px}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
@@ -190,10 +200,40 @@ footer{margin-top:30px;color:var(--mute);font-size:12.5px}
   </div>
 
   <section class="guide" aria-labelledby="guideh">
-    <h2 id="guideh">How to estimate your monthly API cost</h2>
-    <p>Start with one request, not a whole month. Take a typical prompt and the answer it gets, count both in tokens (switch the input fields to words if that is how you wrote them), and multiply by the requests you expect in a day, then by 30.</p>
-    <p>Input and output are priced separately, and output is the expensive side: across the models below it costs four to eight times more per token. A short prompt that produces a long answer often inverts a budget written the other way round.</p>
-    <p>Two discounts are missing from the standard rates above. Batch APIs, for work that can wait a day, typically halve the price. Prompt caching, for a repeated system prompt or a fixed document, takes 50–90% off the input price of the cached part. With either switched on, the real bill lands below this estimate.</p>
+    <h2 id="guideh">The cost guide: API billing, tokens and subscriptions</h2>
+
+    <h3>How API billing actually works</h3>
+    <p>API pricing is metered, not a flat fee. You pay per token processed, and the price is set separately for input and output, usually quoted per million tokens. Every provider sets its own rates and revises them every few months, which is why each row in the table above can be edited to match today's price list.</p>
+    <p>The input/output split matters more than people expect. In the models listed above, output costs roughly four to eight times more per token than input, so a short prompt that produces a long answer is dominated by the answer, not the prompt.</p>
+    <p>Three things move a real bill away from a plain calculation. A batch API, for work that can wait a day, usually halves the price. Prompt caching charges a fraction of the input rate for a repeated prefix, such as a long system prompt or a fixed document, often 50–90% less. Reasoning models also bill the thinking tokens they generate as output, which can outweigh the answer you see. A real invoice is the sum of all of these, in either direction.</p>
+
+    <h3>Tokens, in plain terms</h3>
+    <p>A token is the unit a model reads and writes, closer to a syllable than to a word. In English a token averages about 4 characters, or 0.75 words, so 1,000 words come to roughly 1,330 tokens and a page of A4 text sits in the 500–800 token range. Korean, Chinese, Japanese, source code and long numbers all use more tokens per character than plain English, sometimes two to three times as many.</p>
+    <p>The same sentence is also not the same number of tokens on two different models, because each family has its own tokenizer. That is one reason a model can look cheaper per token and still cost more for your text. When precision matters, measure rather than guess: providers return exact usage counts in the API response, so log a day of real traffic and read those numbers instead of multiplying estimates.</p>
+
+    <h3>Subscription or API? Finding your break-even</h3>
+    <p>They are different products, not two prices for the same thing. A chat subscription buys an app with tools, memory and rate-limited access to a set of models. An API key buys metered tokens and no interface: you build the interface, or your own software is the interface. To compare them on money alone, price the same work both ways.</p>
+    <ul>
+      <li>Take one real request: the prompt you actually send, plus the answer you were happy with.</li>
+      <li>Enter its input and output counts above, for the model you would build on, and note the per-request cost.</li>
+      <li>Divide the monthly subscription price by that cost. The result is roughly how many API requests one month of the subscription is worth.</li>
+    </ul>
+    <div class="eg"><p>If one request costs <b>$0.004</b>, a <b>$20</b> monthly plan equals about <b>5,000</b> requests. At 20 a day (600 a month) the subscription is far cheaper and there is nothing to build; at 200 a day (6,000 a month) the API costs about the same on paper, and you have also given up the app, the file tools and support. Above that, or for anything other than one person working in a chat window, the metered API is the only model that scales.</p></div>
+    <p>Two things the arithmetic hides. Subscriptions are capped: heavy use runs into a usage or rate limit rather than a bigger bill, while the API never stops and the meter always runs. And a subscription is licensed to a person, so anything you ship to other people has to run on the API. Check the provider's own page before deciding; the mainstream plans have sat around $20 a month for a while, but tiers and prices change.</p>
+
+    <h3>How to estimate your monthly cost</h3>
+    <p>Start with one request, not a month. Take a typical prompt and the answer it gets, count both in tokens (switch the fields to words if that is how you wrote them), multiply by the requests you expect in a day, then by 30.</p>
+    <p>Then adjust for what the standard rate leaves out: batch work at roughly half price, a cached prefix at a fraction of the input rate, and a routing rule that sends easy requests to a cheap model. Those three usually move a bill further than switching between the flagships in the table.</p>
+
+    <h3>Where the savings are</h3>
+    <ul>
+      <li><strong>Route by difficulty.</strong> Send classification, extraction and short replies to the cheapest model that passes your test, and keep a flagship for the hard 5%.</li>
+      <li><strong>Trim what you resend.</strong> Conversation history and retrieved documents are the largest line in most chat apps. Summarise or drop old turns.</li>
+      <li><strong>Cap the output.</strong> A maximum-token setting stops one runaway answer from costing more than a day of normal traffic.</li>
+      <li><strong>Cache the fixed part.</strong> Instructions, schemas and reference text that never change belong in a cached prefix.</li>
+      <li><strong>Batch what can wait.</strong> Reports, backfills and bulk translation are half-price overnight.</li>
+      <li><strong>Test at small scale.</strong> Run 1,000 real requests before committing to a model; the numbers will beat any comparison table.</li>
+    </ul>
   </section>
 
   <section class="faq" aria-labelledby="faqh">
@@ -205,6 +245,8 @@ footer{margin-top:30px;color:var(--mute);font-size:12.5px}
     <details><summary>Are the default prices up to date?</summary><p>Defaults are list prices per 1M tokens at the time of writing, and providers change them often. Every rate in the table is editable, so check the provider's pricing page and adjust.</p></details>
     <details><summary>How can I reduce my AI API costs?</summary><p>Use a smaller model for simple tasks, shorten prompts, cap output length, enable prompt caching, use batch APIs for non-urgent work, and route easy requests to cheaper models.</p></details>
     <details><summary>How do I estimate tokens for a chat app that resends history?</summary><p>Each turn resends the conversation so far, so input tokens grow with every turn and the total for one long conversation grows faster than its length. Measure the usage of a real conversation instead of multiplying a single request by the number of messages.</p></details>
+    <details><summary>Is a $20 chat subscription cheaper than paying for API tokens?</summary><p>At low volume, usually yes. If you send a few hundred requests a month, a subscription costs less than metered tokens and includes the app, so there is nothing to build or host. The balance shifts as volume grows: divide the monthly price by your measured cost per request to see how many requests the subscription is worth, and remember that subscriptions are capped by usage limits instead of billed over. For a product other people use, the API is the only option whatever the price.</p></details>
+    <details><summary>Do I need a separate API key if I already pay for ChatGPT Plus or Claude Pro?</summary><p>Yes. A chat subscription and API access are separate products with separate billing, and the subscription does not normally include API credit. The subscription pays for using the provider's app; the API key pays for calling models from your own code, metered by tokens on top of anything you subscribe to.</p></details>
   </section>
   <footer>Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek. Prices run in your browser; nothing is sent anywhere.</footer>
 </div>
