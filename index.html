@@ -135,6 +135,9 @@ details p{margin:9px 0 0;color:var(--mute);max-width:70ch}
 .guide .eg p{margin:0;font-size:13.5px}
 .guide .eg b{color:var(--text);font-variant-numeric:tabular-nums}
 footer{margin-top:30px;color:var(--mute);font-size:12.5px}
+.fnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px}
+.fnav a{color:var(--mute);text-decoration:none}
+.fnav a:hover{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
@@ -248,7 +251,10 @@ footer{margin-top:30px;color:var(--mute);font-size:12.5px}
     <details><summary>Is a $20 chat subscription cheaper than paying for API tokens?</summary><p>At low volume, usually yes. If you send a few hundred requests a month, a subscription costs less than metered tokens and includes the app, so there is nothing to build or host. The balance shifts as volume grows: divide the monthly price by your measured cost per request to see how many requests the subscription is worth, and remember that subscriptions are capped by usage limits instead of billed over. For a product other people use, the API is the only option whatever the price.</p></details>
     <details><summary>Do I need a separate API key if I already pay for ChatGPT Plus or Claude Pro?</summary><p>Yes. A chat subscription and API access are separate products with separate billing, and the subscription does not normally include API credit. The subscription pays for using the provider's app; the API key pays for calling models from your own code, metered by tokens on top of anything you subscribe to.</p></details>
   </section>
-  <footer>Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek. Prices run in your browser; nothing is sent anywhere.</footer>
+  <footer>
+    <nav class="fnav" aria-label="Site information"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></nav>
+    <div>© 2026 ClearCalc Lab · Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek. Prices run in your browser; nothing is sent anywhere.</div>
+  </footer>
 </div>
 
 <script>

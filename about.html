@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – AI API Cost &amp; Token Calculator</title>
+<meta name="description" content="What the AI API cost calculator does, how the estimate is calculated, where the model prices come from, and the principles behind ClearCalc Lab.">
+<link rel="canonical" href="https://shushu888-kr.github.io/ai-cost-calculator/about.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2937'/%3E%3Cpath d='M9 22V15M16 22V9M23 22V18' stroke='%23fafafa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fafafa;--panel:#ffffff;--line:#e4e4e7;--text:#18181b;--mute:#71717a;--accent:#334155;--accent-soft:#eef1f4;--r:7px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#16171a;--line:#27272a;--text:#e4e4e7;--mute:#a1a1aa;--accent:#94a3b8;--accent-soft:#1f2430;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 56px}
+.nav{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;margin-bottom:16px}
+.nav a{color:var(--accent);text-decoration:none;font-weight:600}
+.nav span{color:var(--mute)}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+h1{font-size:24px;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em;font-weight:600}
+.lede{color:var(--mute);font-size:14.5px;margin:0}
+h2{font-size:15.5px;margin:26px 0 8px;letter-spacing:-.01em;font-weight:600}
+p,li{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:6px 0}
+b,strong{color:var(--text);font-weight:600}
+a{color:var(--accent)}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:var(--r);background:var(--accent-soft);padding:9px 15px;font-weight:600;text-decoration:none;font-size:14px;margin:4px 0 8px}
+.facts{border-top:1px solid var(--line);margin:18px 0 0}
+.facts div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts b{font-size:13px}
+@media (max-width:480px){.facts div{grid-template-columns:1fr;gap:2px}}
+.updated{color:var(--mute);font-size:12.5px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+footer{margin-top:22px;color:var(--mute);font-size:12.5px;text-align:center}
+.fnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px}
+.fnav a{color:var(--mute);text-decoration:none}
+.fnav a:hover{color:var(--accent)}
+.fnav a[aria-current="page"]{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a href="./">AI API cost calculator</a><span>ClearCalc Lab</span></nav>
+
+<main class="doc">
+  <h1>About this site</h1>
+  <p class="lede">A free calculator that turns "how much will this app cost to run?" into a number you can compare across models, in one screen.</p>
+
+  <h2>Why it exists</h2>
+  <p>API pricing is metered, and every provider quotes it differently: per million input tokens, per million output tokens, with output often three to ten times the input rate. The result is that a chat product's monthly bill is easy to be wrong about by an order of magnitude, and the numbers that matter are usually the ones nobody adds up — how long the answers are, how many requests a day, and which model actually does the work.</p>
+  <p>This site puts those three inputs next to the published prices and ranks the models by monthly cost. Change one number and the ranking updates, so the cost of a decision — a shorter answer, a cheaper model for simple requests, a prompt cache — is visible before you build it.</p>
+
+  <h2>What it calculates</h2>
+  <ul>
+    <li><b>Per request</b> — input tokens ÷ 1,000,000 × input price, plus the same for output tokens</li>
+    <li><b>Per day and per month</b> — multiplied by your daily request count, with the month taken as 30 days</li>
+    <li><b>Words to tokens</b> — an optional ≈1.33 tokens-per-word conversion for when you wrote the prompt rather than measured it</li>
+    <li><b>Ranking</b> — models sorted from cheapest to most expensive, with the saving against the priciest option</li>
+  </ul>
+  <p>Seven models are included by default — GPT-4o and GPT-4o-mini, Claude Sonnet and Haiku, Gemini 2.5 Pro and Flash, and DeepSeek V3 — and every price in the table is editable, so you can match a new price list or your own negotiated rate.</p>
+
+  <h2>Where the numbers come from</h2>
+  <p>The default prices are list prices per million tokens at the time of writing, taken from the providers' published pricing pages. Providers revise them often, which is why the table is editable rather than fixed. The estimate deliberately excludes things that move a real invoice: tokenizer differences between models, conversation history resent with each request, reasoning tokens, batch and caching discounts, long-context surcharges and taxes.</p>
+  <p>Everything runs in your browser. Nothing you type is sent anywhere, and no data is stored between visits.</p>
+
+  <h2>How it is run</h2>
+  <ul>
+    <li><b>Ads stay out of the results.</b> If advertising is shown, it is placed around the calculator; no advertiser can influence a result or a recommendation.</li>
+    <li><b>No affiliation.</b> This site is not affiliated with OpenAI, Anthropic, Google or DeepSeek. Product names are trademarks of their owners and are used only to describe what is being priced.</li>
+    <li><b>No invented authority.</b> This is a planning tool, not a quote, and it does not give financial advice. Check the provider's pricing page before you commit to a budget.</li>
+    <li><b>Corrections welcome.</b> If a price or a statement is wrong, email us and it will be checked and fixed.</li>
+  </ul>
+
+  <h2>Operator</h2>
+  <div class="facts">
+    <div><b>Run by</b><span>ClearCalc Lab (independent project)</span></div>
+    <div><b>Site</b><span>https://shushu888-kr.github.io/ai-cost-calculator/</span></div>
+    <div><b>Price</b><span>Free, no account needed</span></div>
+    <div><b>Contact</b><span><a href="mailto:dlwpgjs1123@icloud.com">dlwpgjs1123@icloud.com</a></span></div>
+  </div>
+
+  <p style="margin-top:18px"><a class="btn" href="./">Open the calculator</a></p>
+  <p class="updated">Last updated: 2 December 2026</p>
+</main>
+
+<footer>
+  <nav class="fnav"><a href="./">Calculator</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+  <div>© 2026 ClearCalc Lab · Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek.</div>
+</footer>
+</div>
+</body>
+</html>
