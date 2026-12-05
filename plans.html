@@ -827,8 +827,8 @@ footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:v
     }).join("");
     var total = basket.reduce(function(s, b){ return s + won(b.usd); }, 0);
     $("#bCount").textContent = basket.length + "개";
-    $("#bTotal").textContent = "월 " + total.toLocaleString("ko-KR") + "원";
-    $("#bSub").textContent = "연 " + (total * 12).toLocaleString("ko-KR") + "원" + (vat ? " (부가세 포함)" : "");
+    $("#bTotal").textContent = total === 0 ? "무료" : "월 " + total.toLocaleString("ko-KR") + "원";
+    $("#bSub").textContent = total === 0 ? "" : "연 " + (total * 12).toLocaleString("ko-KR") + "원" + (vat ? " (부가세 포함)" : "");
     $$("#bItems button").forEach(function(x){
       x.addEventListener("click", function(){
         basket.splice(parseInt(x.getAttribute("data-i"), 10), 1);

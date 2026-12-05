@@ -757,8 +757,8 @@ footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:v
     var total = basket.reduce(function(s, b){ return s + b.usd; }, 0);
     total = Math.round(total * 100) / 100;
     $("#bCount").textContent = basket.length + (basket.length === 1 ? " item" : " items");
-    $("#bTotal").textContent = usd(total) + "/mo";
-    $("#bSub").textContent = "about " + usd(Math.round(total * 12 * 100) / 100) + "/yr";
+    $("#bTotal").textContent = total === 0 ? "Free" : usd(total) + "/mo";
+    $("#bSub").textContent = total === 0 ? "" : "about " + usd(Math.round(total * 12 * 100) / 100) + "/yr";
     $$("#bItems button").forEach(function(x){
       x.addEventListener("click", function(){
         basket.splice(parseInt(x.getAttribute("data-i"), 10), 1);
