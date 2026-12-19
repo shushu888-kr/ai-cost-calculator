@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6120042257660933" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Cost Examples: Support Bot, Summarizer, Coding Agent &amp; Translation | ClearCalc Lab</title>
+<meta name="description" content="Four worked examples of monthly LLM API costs, calculated with the calculator's default list prices: a customer-support chatbot, a document summarizer, a coding assistant and a translation tool.">
+<link rel="canonical" href="https://shushu888-kr.github.io/ai-cost-calculator/cost-examples.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2937'/%3E%3Cpath d='M9 22V15M16 22V9M23 22V18' stroke='%23fafafa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI API Cost &amp; Token Calculator">
+<meta property="og:url" content="https://shushu888-kr.github.io/ai-cost-calculator/cost-examples.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What an AI feature costs: four worked examples">
+<meta property="og:description" content="Support chatbot, document summarizer, coding assistant and translation — monthly API costs with every assumption written down.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI API Cost Examples: four worked examples">
+<meta name="twitter:description" content="Monthly LLM API costs for four common features, with every assumption written down.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What an AI feature costs: four worked examples","description":"Four worked examples of monthly LLM API costs calculated with the calculator's default list prices.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://shushu888-kr.github.io/ai-cost-calculator/cost-examples.html","author":{"@type":"Organization","name":"ClearCalc Lab","url":"https://shushu888-kr.github.io/"},"publisher":{"@type":"Organization","name":"ClearCalc Lab","url":"https://shushu888-kr.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which model is cheapest for a support chatbot?","acceptedAnswer":{"@type":"Answer","text":"In the support-bot example (1,200 input and 300 output tokens, 500 requests a day) GPT-4o-mini comes out cheapest at about $5.40 a month, followed by DeepSeek V3 at $9.81 and Gemini 2.5 Flash at $16.65. The best choice is the cheapest model that still clears your quality bar, and routing easy requests to a small model usually saves more than switching flagships."}},
+{"@type":"Question","name":"Why does a coding assistant cost more than a chatbot?","acceptedAnswer":{"@type":"Answer","text":"A coding assistant sends far more input tokens per request (repository context, files and instructions) and more output tokens. In the example here, 20,000 input and 2,000 output tokens per request puts Claude Sonnet at $162 a month versus $121.50 for the lighter support chatbot, even though there are far fewer requests per day."}},
+{"@type":"Question","name":"Should I use the default prices or my own?","acceptedAnswer":{"@type":"Answer","text":"Use the defaults as a starting point, then replace them with the list prices on each provider's pricing page or your own negotiated rate. All prices in the calculator are editable, and providers change them without much notice."}},
+{"@type":"Question","name":"Do these examples include prompt caching or batch discounts?","acceptedAnswer":{"@type":"Answer","text":"No. They use standard list rates. Prompt caching can cut the cost of a repeated prefix by roughly 50% to 90%, and batch APIs often cost about half for work that can wait a day, so a real bill with those features can be lower than these figures."}},
+{"@type":"Question","name":"Is a $20 chat subscription cheaper than these API numbers?","acceptedAnswer":{"@type":"Answer","text":"For one person, often yes. Divide the subscription price by the per-request cost to see how many API requests it equals. In the support-bot example, $20 equals about 2,469 requests on Claude Sonnet (0.81 cents each) or about 18,018 on Gemini 2.5 Flash. A subscription also includes the app and tools; an API is for building something other people use."}}
+]}
+</script>
+<style>
+:root{--bg:#fafafa;--panel:#ffffff;--line:#e4e4e7;--text:#18181b;--mute:#71717a;--accent:#334155;--accent-soft:#eef1f4;--good:#0f766e;--good-soft:#f1f7f5;--sum:#f4f4f5;--r:7px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--panel:#16171a;--line:#27272a;--text:#e4e4e7;--mute:#a1a1aa;--accent:#94a3b8;--accent-soft:#1f2430;--good:#5eead4;--good-soft:#16211d;--sum:#1b1c1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f11;--panel:#16171a;--line:#27272a;--text:#e4e4e7;--mute:#a1a1aa;--accent:#94a3b8;--accent-soft:#1f2430;--good:#5eead4;--good-soft:#16211d;--sum:#1b1c1f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:22px 18px 56px}
+.topnav{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.topnav .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:14.5px;color:var(--text)}
+.topnav .brand-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.topnav .navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topnav .navlinks a{font-size:13px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:7px}
+.topnav .navlinks a:hover{color:var(--text);background:var(--sum)}
+.topnav .navlinks a[aria-current="page"]{color:#4f46e5;background:#eef2ff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topnav .navlinks a[aria-current="page"]{color:#a5b4fc;background:#1e1b3a}}
+:root[data-theme="dark"] .topnav .navlinks a[aria-current="page"]{color:#a5b4fc;background:#1e1b3a}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap;font-size:14px;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;margin-top:20px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:0 0 6px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;font-weight:600}
+.lede{color:var(--mute);font-size:14.5px;margin:0}
+.meta{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+h2{font-size:17px;margin:30px 0 8px;letter-spacing:-.01em;font-weight:600;scroll-margin-top:16px}
+h3{font-size:14.5px;font-weight:600;margin:20px 0 6px}
+p,li{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:5px 0}
+b,strong{color:var(--text);font-weight:600}
+a{color:#2563eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a{color:#7dd3fc}}
+:root[data-theme="dark"] a{color:#7dd3fc}
+.toc{background:var(--sum);border:1px solid var(--line);border-radius:var(--r);padding:13px 17px;margin:18px 0 4px;font-size:13.5px}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:2px 0;font-size:13.5px}
+.toc a{text-decoration:none;color:var(--text)}
+.toc a:hover{text-decoration:underline}
+.twrap{overflow-x:auto;margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--text);font-weight:600;background:var(--sum);white-space:nowrap}
+td{color:var(--mute);font-variant-numeric:tabular-nums}
+td b{color:var(--text)}
+.callout{background:var(--good-soft);border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;margin:14px 0}
+.callout p{margin:4px 0;font-size:13.5px;color:var(--text)}
+.example-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:26px}
+.example-head h2{margin:0}
+.tag{font-size:11.5px;font-weight:600;color:var(--good);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.faq details{border-top:1px solid var(--line);padding:13px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:550;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mute);font-weight:400;margin-left:auto}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:9px 0 0;max-width:70ch}
+.sources{font-size:12.8px;color:var(--mute);margin:8px 0 0;padding-left:18px}
+.sources li{margin:5px 0;font-size:12.8px}
+.next{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.next ul{padding-left:18px}
+.author{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;font-size:12.8px;color:var(--mute)}
+.updated{font-size:12px;color:var(--mute);margin:8px 0 0}
+footer{margin-top:22px;color:var(--mute);font-size:12.5px;text-align:center}
+.fnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px}
+.fnav a{color:var(--mute);text-decoration:none}
+.fnav a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span>ClearCalc Lab</a>
+    <div class="navlinks">
+      <a href="index.html">API cost calculator</a>
+      <a href="plans-en.html">Plans &amp; use cases</a>
+      <a href="cost-examples.html" aria-current="page">Cost examples</a>
+      <a href="cost-reduction.html">Cut costs</a>
+      <a href="plans.html" hreflang="ko" lang="ko">한국어 요금제</a>
+      <a href="about.html">About</a>
+    </div>
+    <button class="btn" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+  </nav>
+
+  <main class="doc">
+    <article>
+      <p class="eyebrow">Cost examples</p>
+      <h1>What an AI feature costs: four worked examples</h1>
+      <p class="lede">Per-token prices are hard to judge in the abstract. Here is what four common AI features cost per month, calculated with the same default list prices as the calculator, with every assumption written down so you can change it.</p>
+      <p class="meta">ClearCalc Lab · Updated 19 December 2026 · About 9 minutes to read</p>
+
+      <nav class="toc" aria-label="Contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#method">How to read the examples</a></li>
+          <li><a href="#support">Example 1: customer-support chatbot</a></li>
+          <li><a href="#summary">Example 2: document summarizer</a></li>
+          <li><a href="#coding">Example 3: coding assistant</a></li>
+          <li><a href="#translation">Example 4: translation tool</a></li>
+          <li><a href="#missing">What the numbers leave out</a></li>
+          <li><a href="#subscription">Subscription or API? The break-even</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="method">How to read the examples</h2>
+      <p>Every example uses the same formula as the calculator on the <a href="index.html">home page</a>:</p>
+      <div class="callout">
+        <p><b>Cost per request</b> = (input tokens ÷ 1,000,000 × input price) + (output tokens ÷ 1,000,000 × output price).<br>
+        <b>Monthly cost</b> = cost per request × requests per day × 30.</p>
+      </div>
+      <p>The prices are the calculator's default list prices per million tokens (USD), which you can edit for your own plan or a newer price list. Output is generally priced several times higher than input, so the input-to-output ratio shapes the result as much as the hourly volume does.</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model (default list price)</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Output ÷ input</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o</td><td>$2.50</td><td>$10.00</td><td>4×</td></tr>
+            <tr><td>GPT-4o-mini</td><td>$0.15</td><td>$0.60</td><td>4×</td></tr>
+            <tr><td>Claude Sonnet</td><td>$3.00</td><td>$15.00</td><td>5×</td></tr>
+            <tr><td>Claude Haiku</td><td>$1.00</td><td>$5.00</td><td>5×</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>$1.25</td><td>$10.00</td><td>8×</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.30</td><td>$2.50</td><td>8.3×</td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.27</td><td>$1.10</td><td>4.1×</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-head"><h2 id="support">Example 1: customer-support chatbot</h2><span class="tag">1,200 in / 300 out · 500 chats a day</span></div>
+      <p>A support bot typically sends a system prompt, a few FAQ snippets or help articles, and the recent conversation. That adds up to roughly 1,200 input tokens per reply, and the answer itself is about 300 tokens. At 500 conversations a day, that is <b>15,000 requests a month</b>.</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model</th><th>Per request</th><th>Per day</th><th>Per month (30 days)</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td>$0.00036</td><td>$0.18</td><td><b>$5.40</b></td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.00065</td><td>$0.33</td><td>$9.81</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.00111</td><td>$0.56</td><td>$16.65</td></tr>
+            <tr><td>Claude Haiku</td><td>$0.00270</td><td>$1.35</td><td>$40.50</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>$0.00450</td><td>$2.25</td><td>$67.50</td></tr>
+            <tr><td>GPT-4o</td><td>$0.00600</td><td>$3.00</td><td>$90.00</td></tr>
+            <tr><td>Claude Sonnet</td><td>$0.00810</td><td>$4.05</td><td>$121.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The gap is wide: Claude Sonnet is about 22 times the monthly cost of GPT-4o-mini for exactly the same traffic. That does not automatically make the cheapest model right — support answers often go to customers, so test accuracy and tone before choosing. A common middle ground is routing: send simple questions to a small model and escalate the hard ones to a flagship. If 80% of requests run on Gemini 2.5 Flash ($16.65 a month) and 20% on Claude Sonnet ($121.50), the blended bill is about <b>$37.62 a month</b> instead of $121.50.</p>
+
+      <div class="example-head"><h2 id="summary">Example 2: document summarizer</h2><span class="tag">6,000 in / 1,000 out · 40 documents a day</span></div>
+      <p>A summarizer is input-heavy: a 6,000-token document goes in and a 1,000-token summary comes out. At 40 documents a day, that is 1,200 requests a month.</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model</th><th>Per request</th><th>Per day</th><th>Per month (30 days)</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td>$0.00150</td><td>$0.06</td><td><b>$1.80</b></td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.00272</td><td>$0.11</td><td>$3.26</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.00430</td><td>$0.17</td><td>$5.16</td></tr>
+            <tr><td>Claude Haiku</td><td>$0.01100</td><td>$0.44</td><td>$13.20</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>$0.01750</td><td>$0.70</td><td>$21.00</td></tr>
+            <tr><td>GPT-4o</td><td>$0.02500</td><td>$1.00</td><td>$30.00</td></tr>
+            <tr><td>Claude Sonnet</td><td>$0.03300</td><td>$1.32</td><td>$39.60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Because most of the tokens are input, the cheaper models look especially strong here, and this kind of work is a natural fit for a batch API: summaries usually do not need a real-time answer, and batch processing often costs about half the standard rate. On GPT-4o that would turn $30 a month into roughly $15. Re-running a summary after you edit the template is also cheap at this volume.</p>
+
+      <div class="example-head"><h2 id="coding">Example 3: coding assistant</h2><span class="tag">20,000 in / 2,000 out · 60 requests a day</span></div>
+      <p>Coding agents read a lot before they answer: repository context, files you reference, instructions and tool output. Say 20,000 input tokens and 2,000 output tokens per request, 60 requests a day (1,800 a month).</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model</th><th>Per request</th><th>Per day</th><th>Per month (30 days)</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td>$0.00420</td><td>$0.25</td><td><b>$7.56</b></td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.00760</td><td>$0.46</td><td>$13.68</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.01100</td><td>$0.66</td><td>$19.80</td></tr>
+            <tr><td>Claude Haiku</td><td>$0.03000</td><td>$1.80</td><td>$54.00</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>$0.04500</td><td>$2.70</td><td>$81.00</td></tr>
+            <tr><td>GPT-4o</td><td>$0.07000</td><td>$4.20</td><td>$126.00</td></tr>
+            <tr><td>Claude Sonnet</td><td>$0.09000</td><td>$5.40</td><td>$162.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two things make coding bills unpredictable. First, the same files get resent with every request, which makes a fixed prompt cache valuable. Second, reasoning models bill the thinking tokens they generate as output, so a "cheap" model can catch up quickly if it thinks in long chains. Measure one real week of usage before you commit to a budget. Note also that if the tool re-sends the whole conversation on each turn, the input count grows with every message — see the FAQ on the <a href="index.html">calculator page</a>.</p>
+
+      <div class="example-head"><h2 id="translation">Example 4: translation tool</h2><span class="tag">800 in / 800 out · 1,000 requests a day</span></div>
+      <p>Translation is roughly balanced between input and output, and volume is high: 800 tokens in, 800 out, 1,000 requests a day (30,000 a month).</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model</th><th>Per request</th><th>Per day</th><th>Per month (30 days)</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td>$0.00060</td><td>$0.60</td><td><b>$18.00</b></td></tr>
+            <tr><td>DeepSeek V3</td><td>$0.00110</td><td>$1.10</td><td>$32.88</td></tr>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.00224</td><td>$2.24</td><td>$67.20</td></tr>
+            <tr><td>Claude Haiku</td><td>$0.00480</td><td>$4.80</td><td>$144.00</td></tr>
+            <tr><td>Gemini 2.5 Pro</td><td>$0.00900</td><td>$9.00</td><td>$270.00</td></tr>
+            <tr><td>GPT-4o</td><td>$0.01000</td><td>$10.00</td><td>$300.00</td></tr>
+            <tr><td>Claude Sonnet</td><td>$0.01440</td><td>$14.40</td><td>$432.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At this volume even a fraction of a cent per request adds up, so the small models are the default starting point and a flagship is worth it only where quality matters (for example, marketing copy or legal text). A fixed glossary or style guide in the system prompt can be cached. Also check the tokenizer: Korean, Chinese, Japanese and other non-English text often take more tokens per word than English, sometimes two to three times as many, so a test on real text beats a guess.</p>
+
+      <h2 id="missing">What the numbers leave out</h2>
+      <ul>
+        <li><b>Resent conversation history.</b> Every chat turn resends what came before, so a long conversation costs more than its length suggests.</li>
+        <li><b>Reasoning tokens.</b> Models that think step by step bill those tokens as output.</li>
+        <li><b>Caching and batch discounts.</b> Both lower the bill; standard list rates here do not include them.</li>
+        <li><b>Tool calls and retries.</b> Agent loops, failed calls and retries add traffic you did not plan.</li>
+        <li><b>Long-context surcharges and price changes.</b> Some providers charge more above a context threshold, and list prices move every few months.</li>
+        <li><b>Taxes and currency conversion.</b> Your card or billing country may add VAT or conversion fees.</li>
+      </ul>
+
+      <h2 id="subscription">Subscription or API? The break-even</h2>
+      <p>Divide a monthly subscription by the per-request API cost to see how many requests it equals. For the support-bot example ($20 a month subscription):</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Model</th><th>Cost per request</th><th>Requests equal to $20 a month</th></tr></thead>
+          <tbody>
+            <tr><td>Gemini 2.5 Flash</td><td>$0.00111</td><td>about 18,000</td></tr>
+            <tr><td>GPT-4o</td><td>$0.00600</td><td>about 3,333</td></tr>
+            <tr><td>Claude Sonnet</td><td>$0.00810</td><td>about 2,469</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If you are one person sending a few hundred requests a month, a subscription usually costs less and includes the app. If you are building a product other people use, the API is the only option — and the break-even table tells you when the bill crosses $20. The <a href="plans-en.html">plans and use-case guide</a> covers subscription tiers; the <a href="cost-reduction.html">cost reduction guide</a> covers what to change first when the bill is too high.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Which model is cheapest for a support chatbot?</summary><p>In the support-bot example (1,200 input and 300 output tokens, 500 requests a day) GPT-4o-mini comes out cheapest at about $5.40 a month, followed by DeepSeek V3 at $9.81 and Gemini 2.5 Flash at $16.65. The best choice is the cheapest model that still clears your quality bar, and routing easy requests to a small model usually saves more than switching flagships.</p></details>
+        <details><summary>Why does a coding assistant cost more than a chatbot?</summary><p>A coding assistant sends far more input tokens per request (repository context, files and instructions) and more output tokens. In the example here, 20,000 input and 2,000 output tokens per request puts Claude Sonnet at $162 a month versus $121.50 for the lighter support chatbot, even though there are far fewer requests per day.</p></details>
+        <details><summary>Should I use the default prices or my own?</summary><p>Use the defaults as a starting point, then replace them with the list prices on each provider's pricing page or your own negotiated rate. All prices in the calculator are editable, and providers change them without much notice.</p></details>
+        <details><summary>Do these examples include prompt caching or batch discounts?</summary><p>No. They use standard list rates. Prompt caching can cut the cost of a repeated prefix by roughly 50% to 90%, and batch APIs often cost about half for work that can wait a day, so a real bill with those features can be lower than these figures.</p></details>
+        <details><summary>Is a $20 chat subscription cheaper than these API numbers?</summary><p>For one person, often yes. Divide the subscription price by the per-request cost to see how many API requests it equals. In the support-bot example, $20 equals about 2,469 requests on Claude Sonnet (0.81 cents each) or about 18,018 on Gemini 2.5 Flash. A subscription also includes the app and tools; an API is for building something other people use.</p></details>
+      </div>
+
+      <h2>Notes on prices and method</h2>
+      <ul class="sources">
+        <li>Prices: the calculator's default list prices per 1M tokens (USD), as displayed on the <a href="index.html">calculator</a> (checked December 2026). They are list prices from the providers' published pricing pages, rounded to the cent.</li>
+        <li>Formula and monthly conversion: 30 days. Figures are rounded to the nearest cent; small differences from the calculator come from rounding.</li>
+        <li>Prompt-cache and batch discount ranges are typical published ranges, not guarantees. Check the provider's pricing page for current terms.</li>
+        <li>This site is not affiliated with OpenAI, Anthropic, Google or DeepSeek. Product names are trademarks of their owners and are used only to describe what is being priced.</li>
+      </ul>
+
+      <div class="next">
+        <b>Keep reading</b>
+        <ul>
+          <li><a href="cost-reduction.html">How to cut LLM API costs: 12 levers, with the math</a></li>
+          <li><a href="plans-en.html">AI subscription plans and picks by use case</a></li>
+          <li><a href="index.html">AI API cost &amp; token calculator</a></li>
+        </ul>
+      </div>
+
+      <p class="author">Written and reviewed by the ClearCalc Lab editorial team. Last checked 19 December 2026. Providers change prices often — edit the rates in the calculator before you budget.</p>
+      <p class="updated">Last updated: 19 December 2026</p>
+    </article>
+  </main>
+
+  <footer>
+    <nav class="fnav" aria-label="Site information"><a href="index.html">Calculator</a><a href="plans-en.html">Plans</a><a href="cost-examples.html" aria-current="page">Cost examples</a><a href="cost-reduction.html">Cut costs</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+    <div>© 2026 ClearCalc Lab · Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek. Everything is calculated in your browser; nothing is sent anywhere.</div>
+  </footer>
+</div>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme");if(!c)c=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";r.setAttribute("data-theme",c==="dark"?"light":"dark");});})();
+</script>
+</body>
+</html>

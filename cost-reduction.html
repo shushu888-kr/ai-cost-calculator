@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6120042257660933" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Cut LLM API Costs: 12 Practical Levers, With the Math | ClearCalc Lab</title>
+<meta name="description" content="Twelve ways to lower LLM API bills — routing, output caps, trimming resent history, prompt caching, batch APIs and more — each with the dollar effect on a worked support-bot example.">
+<link rel="canonical" href="https://shushu888-kr.github.io/ai-cost-calculator/cost-reduction.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2937'/%3E%3Cpath d='M9 22V15M16 22V9M23 22V18' stroke='%23fafafa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI API Cost &amp; Token Calculator">
+<meta property="og:url" content="https://shushu888-kr.github.io/ai-cost-calculator/cost-reduction.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to cut LLM API costs: 12 levers, with the math">
+<meta property="og:description" content="Routing, output caps, prompt caching, batch APIs and more — the dollar effect of each on a worked example.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to cut LLM API costs: 12 levers">
+<meta name="twitter:description" content="The dollar effect of 12 common cost levers on a worked support-bot example.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to cut LLM API costs: 12 practical levers, with the math","description":"Twelve ways to lower LLM API bills with the dollar effect of each on a worked example.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"en","mainEntityOfPage":"https://shushu888-kr.github.io/ai-cost-calculator/cost-reduction.html","author":{"@type":"Organization","name":"ClearCalc Lab","url":"https://shushu888-kr.github.io/"},"publisher":{"@type":"Organization","name":"ClearCalc Lab","url":"https://shushu888-kr.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the single biggest way to cut LLM API costs?","acceptedAnswer":{"@type":"Answer","text":"Routing requests by difficulty. In the worked example, sending 80% of requests to a small model and 20% to a flagship cut the monthly bill from $121.50 to $37.62 — a 69% reduction — without touching the prompt. Capping output length and trimming resent history are next; together they cut another 37%."}},
+{"@type":"Question","name":"Does prompt caching work with every provider?","acceptedAnswer":{"@type":"Answer","text":"Most major providers offer prompt caching, but the rules differ: the cached prefix usually has to repeat exactly, and the discount, minimum cacheable length and storage duration vary. Typical input-price discounts are around 50% to 90%. Check your provider's current pricing page for exact terms."}},
+{"@type":"Question","name":"Is the batch API always half price?","acceptedAnswer":{"@type":"Answer","text":"Major providers commonly discount batch jobs by about 50%, with results returned within 24 hours, but the exact discount and deadlines change. Batch is a good fit for summaries, backfills and bulk translation — work that does not need a real-time answer."}},
+{"@type":"Question","name":"How do I find my real token counts?","acceptedAnswer":{"@type":"Answer","text":"Every API response includes usage fields for input and output tokens. Log those numbers for a day or a week of real traffic, then use the averages in the calculator. Guessing from word counts is fine for a first estimate, but real usage is the only reliable basis for a budget."}},
+{"@type":"Question","name":"Can I just switch to the cheapest model?","acceptedAnswer":{"@type":"Answer","text":"Only if it passes your quality test. Measure cost per successful task rather than cost per call: a cheap model that fails and gets retried can cost more, and a wrong answer to a customer can cost more than the tokens. Route by difficulty and keep a fallback for the hard cases."}}
+]}
+</script>
+<style>
+:root{--bg:#fafafa;--panel:#ffffff;--line:#e4e4e7;--text:#18181b;--mute:#71717a;--accent:#334155;--accent-soft:#eef1f4;--good:#0f766e;--good-soft:#f1f7f5;--sum:#f4f4f5;--r:7px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--panel:#16171a;--line:#27272a;--text:#e4e4e7;--mute:#a1a1aa;--accent:#94a3b8;--accent-soft:#1f2430;--good:#5eead4;--good-soft:#16211d;--sum:#1b1c1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f11;--panel:#16171a;--line:#27272a;--text:#e4e4e7;--mute:#a1a1aa;--accent:#94a3b8;--accent-soft:#1f2430;--good:#5eead4;--good-soft:#16211d;--sum:#1b1c1f;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:22px 18px 56px}
+.topnav{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.topnav .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:14.5px;color:var(--text)}
+.topnav .brand-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.topnav .navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topnav .navlinks a{font-size:13px;color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:7px}
+.topnav .navlinks a:hover{color:var(--text);background:var(--sum)}
+.topnav .navlinks a[aria-current="page"]{color:#4f46e5;background:#eef2ff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topnav .navlinks a[aria-current="page"]{color:#a5b4fc;background:#1e1b3a}}
+:root[data-theme="dark"] .topnav .navlinks a[aria-current="page"]{color:#a5b4fc;background:#1e1b3a}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap;font-size:14px;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;margin-top:20px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--good);margin:0 0 6px}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;font-weight:600}
+.lede{color:var(--mute);font-size:14.5px;margin:0}
+.meta{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+h2{font-size:17px;margin:30px 0 8px;letter-spacing:-.01em;font-weight:600;scroll-margin-top:16px}
+h3{font-size:14.5px;font-weight:600;margin:22px 0 4px}
+p,li{font-size:14.5px;color:var(--mute);margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:5px 0}
+b,strong{color:var(--text);font-weight:600}
+a{color:#2563eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a{color:#7dd3fc}}
+:root[data-theme="dark"] a{color:#7dd3fc}
+.toc{background:var(--sum);border:1px solid var(--line);border-radius:var(--r);padding:13px 17px;margin:18px 0 4px;font-size:13.5px}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:2px 0;font-size:13.5px}
+.toc a{text-decoration:none;color:var(--text)}
+.toc a:hover{text-decoration:underline}
+.twrap{overflow-x:auto;margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--text);font-weight:600;background:var(--sum);white-space:nowrap}
+td{color:var(--mute);font-variant-numeric:tabular-nums}
+td b{color:var(--text)}
+.callout{background:var(--good-soft);border:1px solid var(--line);border-radius:var(--r);padding:13px 16px;margin:14px 0}
+.callout p{margin:4px 0;font-size:13.5px;color:var(--text)}
+.lever{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:14px}
+.lever h3{margin:0 0 4px}
+.effect{display:inline-block;font-size:12px;font-weight:600;color:var(--good);background:var(--good-soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.when{font-size:13px;color:var(--mute);margin:4px 0 0}
+.when b{color:var(--text)}
+.faq details{border-top:1px solid var(--line);padding:13px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:550;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mute);font-weight:400;margin-left:auto}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:9px 0 0;max-width:70ch}
+.sources{font-size:12.8px;color:var(--mute);margin:8px 0 0;padding-left:18px}
+.sources li{margin:5px 0;font-size:12.8px}
+.next{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.next ul{padding-left:18px}
+.author{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;font-size:12.8px;color:var(--mute)}
+.updated{font-size:12px;color:var(--mute);margin:8px 0 0}
+footer{margin-top:22px;color:var(--mute);font-size:12.5px;text-align:center}
+.fnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px}
+.fnav a{color:var(--mute);text-decoration:none}
+.fnav a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span>ClearCalc Lab</a>
+    <div class="navlinks">
+      <a href="index.html">API cost calculator</a>
+      <a href="plans-en.html">Plans &amp; use cases</a>
+      <a href="cost-examples.html">Cost examples</a>
+      <a href="cost-reduction.html" aria-current="page">Cut costs</a>
+      <a href="plans.html" hreflang="ko" lang="ko">한국어 요금제</a>
+      <a href="about.html">About</a>
+    </div>
+    <button class="btn" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+  </nav>
+
+  <main class="doc">
+    <article>
+      <p class="eyebrow">Cost guide</p>
+      <h1>How to cut LLM API costs: 12 levers, with the math</h1>
+      <p class="lede">Most AI bills come from a few repeatable choices: which model answers, how much text you send, how much you let it write, and what you cache. Here are 12 levers, the dollar effect each has on one worked example, and when it does not help.</p>
+      <p class="meta">ClearCalc Lab · Updated 19 December 2026 · About 10 minutes to read</p>
+
+      <nav class="toc" aria-label="Contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#baseline">The baseline: one support bot</a></li>
+          <li><a href="#levers">The 12 levers</a></li>
+          <li><a href="#together">Putting it together</a></li>
+          <li><a href="#trade">What not to trade away</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="baseline">The baseline: one support bot</h2>
+      <p>To make the numbers comparable, every lever is applied to the same starting point: a customer-support chatbot on <b>Claude Sonnet</b> ($3 per 1M input tokens, $15 per 1M output tokens), with <b>1,200 input tokens</b> and <b>300 output tokens</b> per reply, at <b>500 requests a day</b> (15,000 a month).</p>
+      <div class="callout">
+        <p><b>Baseline:</b> (1,200 ÷ 1,000,000 × $3) + (300 ÷ 1,000,000 × $15) = $0.0036 + $0.0045 = <b>$0.0081 per request</b> → $4.05 a day → <b>$121.50 a month</b>.</p>
+      </div>
+      <p>Prices are the calculator's default list prices (USD per million tokens, December 2026). Output costs five times more than input on this model, which is why levers that touch the answer length move the bill so much. You can reproduce every figure on the <a href="index.html">calculator</a> by editing the inputs.</p>
+
+      <h2 id="levers">The 12 levers</h2>
+
+      <div class="lever">
+        <h3>1. Route by difficulty <span class="effect">−$83.88 / month (−69%)</span></h3>
+        <p>Send easy, frequent requests to a small model and keep a flagship for the hard ones. If 80% of the 500 daily requests go to Gemini 2.5 Flash ($0.30 / $2.50 per 1M tokens; $16.65 a month for all 500) and 20% stay on Claude Sonnet ($121.50), the blended bill is 0.8 × $16.65 + 0.2 × $121.50 = <b>$37.62 a month</b>.</p>
+        <p class="when"><b>When it doesn't help:</b> when every request is genuinely hard, or when your evaluation shows the small model fails often enough that retries and bad answers cost more than the saving.</p>
+      </div>
+
+      <div class="lever">
+        <h3>2. Cap the output length <span class="effect">−$22.50 / month (−19%)</span></h3>
+        <p>Set a maximum-token limit and tighten the instructions so answers are 200 tokens instead of 300. The input cost stays the same, the output cost falls from $0.0045 to $0.0030 per request: $0.0066 × 500 × 30 = <b>$99.00 a month</b>. It also protects you from one runaway answer eating a day of budget.</p>
+        <p class="when"><b>When it doesn't help:</b> when users need long answers (reports, code), where a hard cap just cuts the response off. Trim the format instead.</p>
+      </div>
+
+      <div class="lever">
+        <h3>3. Trim the resent conversation history <span class="effect">−$22.50 / month (−19%)</span></h3>
+        <p>Chat apps resend the conversation on every turn, so old messages are paid for again and again. Keep the last few turns, summarize the rest, or drop stale help-center snippets: 1,200 input tokens become 700. (700 ÷ 1M × $3) + $0.0045 = $0.0066 per request → <b>$99.00 a month</b>.</p>
+        <p class="when"><b>When it doesn't help:</b> when the model needs the full history to stay correct. Summarize rather than delete if context matters.</p>
+      </div>
+
+      <div class="lever">
+        <h3>4. Cache the fixed prefix <span class="effect">−$18 to −$32.40 / month</span></h3>
+        <p>System prompts, instructions and reference documents that never change can be cached and billed at a fraction of the input price. If 800 of the 1,200 input tokens are a cached prefix, at a 50% discount the input cost falls from $0.0036 to $0.0024 per request, so the bill is <b>$103.50 a month</b> (−$18). At a 90% discount it falls to <b>$89.10 a month</b> (−$32.40).</p>
+        <p class="when"><b>When it doesn't help:</b> when the prefix changes on every request, or when it is shorter than the provider's minimum cacheable length. Rules differ by provider — the prefix has to repeat exactly.</p>
+      </div>
+
+      <div class="lever">
+        <h3>5. Batch what can wait <span class="effect">about −50% on eligible work</span></h3>
+        <p>Batch APIs process jobs within about 24 hours at roughly half the price on the major providers. Summaries, backfills, nightly reports and bulk translation are natural fits. As an example from the <a href="cost-examples.html">cost examples</a>, a summarizer running 40 documents a day on GPT-4o costs $30 a month at the standard rate and about <b>$15</b> batched.</p>
+        <p class="when"><b>When it doesn't help:</b> anything a user is waiting for in a chat window. Discounts and deadlines vary by provider.</p>
+      </div>
+
+      <div class="lever">
+        <h3>6. Shorten the system prompt <span class="effect">−$11.25 / month (−9%)</span></h3>
+        <p>Long instructions written for humans are expensive to send on every request. Cutting 250 tokens of boilerplate (1,200 → 950 input tokens) gives $0.00735 per request → <b>$110.25 a month</b>. It compounds with caching: the shorter the prompt, the less there is to send.</p>
+        <p class="when"><b>When it doesn't help:</b> when the instructions are doing real work on quality. Test before cutting the rules that matter.</p>
+      </div>
+
+      <div class="lever">
+        <h3>7. Send less retrieved context <span class="effect">−31% in the RAG example</span></h3>
+        <p>Retrieval-augmented apps often stuff the top 8 chunks into every prompt. If cutting that from 2,000 to 900 input tokens keeps the answers good, Claude Sonnet drops from $157.50 to <b>$108.00 a month</b> (−$49.50). Deduplicate chunks, filter by relevance score, and cap the context length.</p>
+        <p class="when"><b>When it doesn't help:</b> when fewer chunks mean worse answers and more follow-up questions. Measure answer quality, not only cost.</p>
+      </div>
+
+      <div class="lever">
+        <h3>8. Check the tokenizer, not just the price tag</h3>
+        <p>The same sentence is not the same number of tokens on two models. Korean, Chinese, Japanese, code and long numbers often take more tokens per word than English — sometimes two to three times as many. A model that looks cheaper per token can cost more for your text. Log the actual usage counts for a sample of real requests on each candidate model.</p>
+        <p class="when"><b>When it doesn't help:</b> for plain English prompts the per-token comparison is usually close enough; the check matters most for non-English text and code.</p>
+      </div>
+
+      <div class="lever">
+        <h3>9. Don't use a reasoning model for simple tasks</h3>
+        <p>Models that think step by step bill their thinking tokens as output. For classification, extraction or a short reply, that thinking can cost more than the answer you see. Keep reasoning models for the hard 5% and route the rest elsewhere.</p>
+        <p class="when"><b>When it doesn't help:</b> when the task genuinely needs multi-step reasoning — there, a cheaper model that gets it wrong is the expensive option.</p>
+      </div>
+
+      <div class="lever">
+        <h3>10. Measure real usage before you scale</h3>
+        <p>Every API response includes usage fields for input and output tokens. Log them for a day or a week, run 1,000 real requests, and read the averages. Guesses from word counts are fine for a first sketch (roughly 1.33 tokens per English word), but the invoice is the only number that matters.</p>
+        <p class="when"><b>When it doesn't help:</b> it always helps. It is the cheapest step on this list.</p>
+      </div>
+
+      <div class="lever">
+        <h3>11. Put guardrails on spending</h3>
+        <p>Set a max-token limit on outputs, rate limits per user, and billing alerts with a hard cap. Agent loops and retry storms are the usual reason a bill jumps tenfold in a day. Guardrails do not lower the normal bill, but they stop the worst day.</p>
+        <p class="when"><b>When it doesn't help:</b> it is not a discount — it is insurance. Pair it with a retry limit that stops calling the API after repeated failures.</p>
+      </div>
+
+      <div class="lever">
+        <h3>12. Check volume and committed-use terms</h3>
+        <p>Providers and platforms offer volume tiers, committed-use discounts, startup credits and annual agreements. These vary widely and change often, so check the provider's current pricing page. Ask only after levers 1–11; a discount on an inflated baseline is still inflated.</p>
+        <p class="when"><b>When it doesn't help:</b> at small volume there is usually nothing to negotiate. Revisit when monthly spend is predictable and significant.</p>
+      </div>
+
+      <h2 id="together">Putting it together</h2>
+      <p>Stack the levers that do not hurt quality and the effect compounds. Starting from $121.50, capping output at 200 tokens and trimming input to 700 (levers 2 and 3) brings the bill to $76.50. Then routing 80% of the trimmed requests to Gemini 2.5 Flash ($10.65 a month for all 500) and keeping 20% on Claude Sonnet gives 0.8 × $10.65 + 0.2 × $76.50 = <b>$23.82 a month</b> — about 80% less than the baseline.</p>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Step</th><th>Input / output tokens</th><th>Model mix</th><th>Monthly cost</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td>1,200 / 300</td><td>100% Claude Sonnet</td><td>$121.50</td><td>—</td></tr>
+            <tr><td>+ Cap output (lever 2)</td><td>1,200 / 200</td><td>100% Claude Sonnet</td><td>$99.00</td><td>−$22.50</td></tr>
+            <tr><td>+ Trim history (lever 3)</td><td>700 / 200</td><td>100% Claude Sonnet</td><td>$76.50</td><td>−$22.50</td></tr>
+            <tr><td>+ Route 80 / 20 (lever 1)</td><td>700 / 200</td><td>80% Flash · 20% Sonnet</td><td><b>$23.82</b></td><td>−$52.68</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Caching the fixed system prompt (lever 4) and batching non-urgent work (lever 5) would lower it further. None of these numbers are promises: your traffic and quality bar will differ. Use them to decide which lever to test first, and verify each change against real usage.</p>
+
+      <h2 id="trade">What not to trade away</h2>
+      <ul>
+        <li><b>Measure cost per successful task.</b> Count retries and failures, not just the price of one call. A cheap model that needs two tries can be the expensive one.</li>
+        <li><b>Keep a fallback.</b> If the small model is unsure, hand the request to a larger model instead of guessing.</li>
+        <li><b>Test on real inputs.</b> A 20- or 50-question evaluation set from your own traffic is enough to catch most regressions.</li>
+        <li><b>Do not cache what should not be shared.</b> Cached prefixes are still stored by the provider; follow its data policies.</li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is the single biggest way to cut LLM API costs?</summary><p>Routing requests by difficulty. In the worked example, sending 80% of requests to a small model and 20% to a flagship cut the monthly bill from $121.50 to $37.62 — a 69% reduction — without touching the prompt. Capping output length and trimming resent history are next; together they cut another 37%.</p></details>
+        <details><summary>Does prompt caching work with every provider?</summary><p>Most major providers offer prompt caching, but the rules differ: the cached prefix usually has to repeat exactly, and the discount, minimum cacheable length and storage duration vary. Typical input-price discounts are around 50% to 90%. Check your provider's current pricing page for exact terms.</p></details>
+        <details><summary>Is the batch API always half price?</summary><p>Major providers commonly discount batch jobs by about 50%, with results returned within 24 hours, but the exact discount and deadlines change. Batch is a good fit for summaries, backfills and bulk translation — work that does not need a real-time answer.</p></details>
+        <details><summary>How do I find my real token counts?</summary><p>Every API response includes usage fields for input and output tokens. Log those numbers for a day or a week of real traffic, then use the averages in the calculator. Guessing from word counts is fine for a first estimate, but real usage is the only reliable basis for a budget.</p></details>
+        <details><summary>Can I just switch to the cheapest model?</summary><p>Only if it passes your quality test. Measure cost per successful task rather than cost per call: a cheap model that fails and gets retried can cost more, and a wrong answer to a customer can cost more than the tokens. Route by difficulty and keep a fallback for the hard cases.</p></details>
+      </div>
+
+      <h2>Notes on prices and method</h2>
+      <ul class="sources">
+        <li>Prices: the calculator's default list prices per 1M tokens (USD), as displayed on the <a href="index.html">calculator</a> (checked December 2026). Claude Sonnet $3 / $15; Gemini 2.5 Flash $0.30 / $2.50; GPT-4o $2.50 / $10.</li>
+        <li>Formula: cost per request = (input tokens ÷ 1,000,000 × input price) + (output tokens ÷ 1,000,000 × output price); monthly cost = per request × requests per day × 30.</li>
+        <li>Cache and batch discounts are typical published ranges, not guarantees. Check the provider's current pricing page for terms.</li>
+        <li>This site is not affiliated with OpenAI, Anthropic, Google or DeepSeek. Product names are trademarks of their owners and are used only to describe what is being priced.</li>
+      </ul>
+
+      <div class="next">
+        <b>Keep reading</b>
+        <ul>
+          <li><a href="cost-examples.html">What an AI feature costs: four worked examples</a></li>
+          <li><a href="plans-en.html">AI subscription plans and picks by use case</a></li>
+          <li><a href="index.html">AI API cost &amp; token calculator</a></li>
+        </ul>
+      </div>
+
+      <p class="author">Written and reviewed by the ClearCalc Lab editorial team. Last checked 19 December 2026. Providers change prices often — edit the rates in the calculator before you budget.</p>
+      <p class="updated">Last updated: 19 December 2026</p>
+    </article>
+  </main>
+
+  <footer>
+    <nav class="fnav" aria-label="Site information"><a href="index.html">Calculator</a><a href="plans-en.html">Plans</a><a href="cost-examples.html">Cost examples</a><a href="cost-reduction.html" aria-current="page">Cut costs</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+    <div>© 2026 ClearCalc Lab · Estimates only. Not affiliated with OpenAI, Anthropic, Google or DeepSeek. Everything is calculated in your browser; nothing is sent anywhere.</div>
+  </footer>
+</div>
+<script>
+(function(){var b=document.getElementById("theme");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme");if(!c)c=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";r.setAttribute("data-theme",c==="dark"?"light":"dark");});})();
+</script>
+</body>
+</html>
